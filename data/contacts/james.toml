@@ -24,8 +24,3 @@ mobile = true
 label = "Store"
 value = "+13047690100"
 display = "(304) 769-0100"
-
-[[phones]]
-label = "Auto Care Center"
-value = "+13047690142"
-display = "(304) 769-0142"
