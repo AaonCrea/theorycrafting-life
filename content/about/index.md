@@ -59,6 +59,4 @@ Off the clock, I’m still a builder. I spend time designing fantasy worlds and 
 
 That mix is what Theorycrafting.life is for: a place where leadership, creativity, and improvement can share the same workbench.
 
-For work-related contact information, [view my business contact card](/contact/).
-
 > *“Everything can be refined — systems, stories, and self.”*
