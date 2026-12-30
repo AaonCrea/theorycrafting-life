@@ -7,7 +7,7 @@ ORG:{{ $profile.organization }}
 TITLE:{{ $profile.title }}
 ADR;TYPE=WORK:;;{{ $profile.address }};{{ $profile.city }};{{ $profile.region }};{{ $profile.postal_code }};{{ $profile.country }}
 {{ range $profile.phones -}}
-TEL;TYPE=WORK,VOICE:{{ .value }}
+TEL;TYPE=WORK,{{ if .mobile }}CELL,{{ end }}VOICE:{{ .value }}
 {{ end -}}
 EMAIL;TYPE=INTERNET,WORK:{{ $profile.email }}
 {{ with .OutputFormats.Get "html" }}URL:{{ .Permalink }}{{ end }}
