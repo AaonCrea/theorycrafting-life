@@ -15,6 +15,12 @@ map_url = "https://www.google.com/maps/dir/?api=1&destination=100+Nitro+Market+P
 vcard_filename = "james-thompson.vcf"
 
 [[phones]]
+label = "Work mobile"
+value = "+16815931533"
+display = "(681) 593-1533"
+mobile = true
+
+[[phones]]
 label = "Store"
 value = "+13047690100"
 display = "(304) 769-0100"
