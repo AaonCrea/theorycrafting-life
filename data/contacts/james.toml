@@ -14,13 +14,15 @@ email = "j0t0l9q.s02576.us@wal-mart.com"
 map_url = "https://www.google.com/maps/dir/?api=1&destination=100+Nitro+Market+Pl%2C+Cross+Lanes%2C+WV+25313"
 vcard_filename = "james-thompson.vcf"
 
+availability = "I am available by phone during my scheduled working hours. If I am unavailable, please leave a voicemail or send a text message, and I will respond as soon as my schedule permits."
+
 [[phones]]
-label = "Work mobile"
+label = "Direct Line"
 value = "+16815931533"
 display = "(681) 593-1533"
 mobile = true
 
 [[phones]]
-label = "Store"
+label = "Main Store"
 value = "+13047690100"
 display = "(304) 769-0100"

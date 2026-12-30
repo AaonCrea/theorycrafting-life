@@ -11,4 +11,8 @@ TEL;TYPE=WORK,{{ if .mobile }}CELL,{{ end }}VOICE:{{ .value }}
 {{ end -}}
 EMAIL;TYPE=INTERNET,WORK:{{ $profile.email }}
 {{ with .OutputFormats.Get "html" }}URL:{{ .Permalink }}{{ end }}
+{{ with $profile.availability -}}
+{{ $note := replace . "," "\\," -}}
+{{ replaceRE "(.{70})(.)" "$1\r\n $2" (printf "NOTE:%s" $note) }}
+{{ end -}}
 END:VCARD

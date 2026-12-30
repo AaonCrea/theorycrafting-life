@@ -1,6 +1,6 @@
 {{ $profile := index .Site.Data.contacts .Params.profile }}
 <main class="contact-shell" aria-labelledby="contact-name">
-  <article class="contact-card">
+  <article class="contact-card{{ if $profile.availability }} contact-direct{{ end }}">
     <header class="contact-header">
       <p class="contact-kicker">Business contact</p>
       <h1 id="contact-name">{{ $profile.name }}</h1>
@@ -9,15 +9,7 @@
     </header>
 
     <dl class="contact-details">
-      <div class="contact-detail">
-        <dt>Location</dt>
-        <dd>
-          <address>
-            <span>{{ $profile.address }}</span>
-            <span>{{ $profile.city }}, {{ $profile.region }} {{ $profile.postal_code }}</span>
-          </address>
-        </dd>
-      </div>
+      {{ if not $profile.availability }}{{ partial "contact-location.html" $profile }}{{ end }}
 
       <div class="contact-detail">
         <dt>Phone</dt>
@@ -36,22 +28,36 @@
       </div>
 
       <div class="contact-detail">
-        <dt>Email</dt>
+        <dt>{{ if $profile.availability }}Work Email{{ else }}Email{{ end }}</dt>
         <dd><a href="mailto:{{ $profile.email }}">{{ $profile.email }}</a></dd>
       </div>
+      {{ if $profile.availability }}{{ partial "contact-location.html" $profile }}{{ end }}
     </dl>
 
     <div class="contact-actions">
       {{ with .OutputFormats.Get "vcard" }}
         <a class="contact-action contact-action-primary" href="{{ .RelPermalink }}" download="{{ $profile.vcard_filename }}">
-          Save contact
+          {{ if $profile.availability }}Save Contact{{ else }}Save contact{{ end }}
         </a>
       {{ end }}
+      {{ if $profile.availability }}
+        {{ range $profile.phones }}
+          {{ if .mobile }}
+            <a class="contact-action" href="{{ printf "sms:%s" .value | safeURL }}">Send Text</a>
+          {{ end }}
+        {{ end }}
+      {{ end }}
       <a class="contact-action" href="{{ $profile.map_url }}" target="_blank" rel="noopener">
-        Get directions
+        {{ if $profile.availability }}Get Directions{{ else }}Get directions{{ end }}
       </a>
     </div>
 
+    {{ with $profile.availability }}
+      <section class="contact-availability">
+        <h2>Availability</h2>
+        <p>{{ . }}</p>
+      </section>
+    {{ end }}
     <footer class="contact-footer">
       <p>Independent contact card provided by Theorycrafting.life. Not an official Walmart website.</p>
     </footer>
