@@ -1,0 +1,53 @@
+.discover,.discoverResults{display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+dialog.reader:has(.discover){width:min(590px,96%)}
+.discover label,.discover select,.discover input{min-width:0}
+.discover select{appearance:none;background:#101116 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' stroke='%23c7cad0' stroke-width='1.7' fill='none'/%3E%3C/svg%3E") no-repeat right 10px center;padding:10px 28px 10px 10px;text-overflow:ellipsis}
+.findLine{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px}
+.findLine select{width:auto;max-width:62%;padding-block:7px;font-size:.9rem}
+.findLine button{flex:none;min-height:40px}
+.findLine [hidden]{display:none}
+.findLine strong{overflow-wrap:anywhere}
+.colorPicks,.effectPicks,.findRange{display:grid;gap:7px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.colorPicks,.effectPicks{margin:9px 0 6px}
+.colorPicks label,.effectPicks label{position:relative;cursor:pointer}
+.colorPicks input,.effectPicks input{position:absolute;opacity:0;pointer-events:none}
+.colorPicks label,.effectPicks span{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:#22232b;border:1px solid #40414a;gap:5px;color:#dddde3;font-size:.9rem}
+.colorPicks span{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;color:#13151b;background:var(--pip);font-size:1.25rem}
+.colorPicks :has(input:checked){border-color:var(--pip);background:color-mix(in srgb,var(--pip) 23%,#141519);color:var(--pip);box-shadow:inset 0 -2px var(--pip)}
+.colorPicks label:focus-within,.effectPicks label:focus-within span{outline:2px solid var(--gold);outline-offset:2px}
+.effectPicks{grid-template-columns:repeat(4,minmax(0,1fr))}
+.effectPicks input:checked+span{color:var(--gold);background:#392e21;border-color:var(--gold)}
+.findRange{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.65fr)}
+.discoverFoot{display:grid;grid-template-columns:1fr 2fr;gap:10px;position:sticky;bottom:0;z-index:2;background:#191a20;border-top:1px solid var(--line);padding:12px 0}
+.discoverResults{gap:10px}
+.searchSummary{overflow-wrap:anywhere;margin:0 0 4px}
+#findCount{font-size:.93rem;color:var(--gold);text-align:right}
+.matchRow{border-top:1px solid var(--line);display:flex;width:100%;gap:12px;padding:12px 2px;text-align:left;justify-content:flex-start;align-items:center}
+.matchRow:hover{background:#22232b}
+.matchBody{flex:1;min-width:0;overflow-wrap:anywhere}
+.matchBody strong{display:block;font-size:1rem}
+.matchBody b{color:var(--mint)}
+.matchArt{display:grid;place-items:center;position:relative;background:#2b2c34;border-radius:9px;color:var(--muted);width:64px;height:64px;flex:none;overflow:hidden}
+.matchArt img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
+.matchMana{flex:none;max-width:26%;text-align:right;overflow-wrap:anywhere}
+#searchNote{color:var(--muted);font-size:.92rem}
+#searchMore{display:grid;gap:9px}
+#searchMore:empty,#searchNote:empty,.searchSummary:empty{display:none}
+.findDeckCards{color:var(--gold)}
+@media(max-width:550px){
+ .colorPicks label{flex-direction:column;gap:2px;padding:5px 0;font-size:.82rem}
+ .colorPicks,.effectPicks{gap:5px}
+ .effectPicks span{font-size:.875rem;line-height:1.1;text-align:center}
+ .matchRow{gap:8px}.matchArt{width:48px;height:55px}
+ .listStrip .listBtn{padding:7px 9px;gap:5px;white-space:nowrap}
+ .listStrip,.listStrip .listActions{gap:5px}
+ .discover .split{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .findRange label{font-size:.875rem}
+}
+@media(max-width:374px){
+ .listStrip .listActions{width:auto;flex:2}
+ .listStrip .listActions svg{display:none}
+ .effectPicks{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .discover .findLine{gap:7px}.discover .findLine button{font-size:.875rem}
+ .findRange{grid-template-columns:1fr 1fr}.findRange label:last-child{grid-column:1/-1}
+}

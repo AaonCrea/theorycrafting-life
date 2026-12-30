@@ -1,0 +1,94 @@
+.analysisButton{color:var(--gold);border-color:#5b4931;background:#28231e}
+.analysisButton:hover{background:#382e22}
+.analysis{font-variant-numeric:tabular-nums}
+.studyHead{display:flex;align-items:center;gap:18px;margin:22px 0 16px}
+.studyHead img{width:92px;height:76px;object-fit:cover;border-radius:12px}
+.studyHead .meta{margin-top:7px}
+.analysis>.hint{margin:12px 0}
+.mathOptions>summary{display:flex;gap:9px;align-items:center;cursor:pointer;color:#c4c5ce;list-style:none;font-size:.92rem;min-height:35px}
+.mathOptions>summary::-webkit-details-marker{display:none}
+.mathOptions[open]>summary svg:last-child{transform:rotate(90deg)}
+.mathOptions>.stack{margin:10px 0;background:#1c1d23;border-radius:12px;border:1px solid var(--line);padding:16px}
+.mathOptions label{max-width:100%;min-width:0}
+.mathOptions select{min-width:0}
+.mathOptions p,.loadnote{font-size:.91rem;color:#babcc7}
+.loadnote{color:var(--gold);margin-top:10px}
+.labGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:18px}
+.labCol{display:grid;gap:20px;min-width:0}
+.labCard{background:#191a20;border-radius:16px;border:1px solid #33343c;padding:23px;min-width:0}
+.labCard h2{font-size:1.68rem}
+.labCard h3{font-weight:600;font-size:1.02rem}
+.avg{text-align:right}
+.avg b{display:block;color:var(--gold);font:600 1.5rem/1.1 system-ui}
+.manaPlot{display:grid;grid-template-columns:repeat(8,1fr);gap:1px;height:222px;margin:24px 0 6px}
+.manaPlot button{min-width:0;flex-direction:column;gap:8px;padding-top:24px;border-radius:7px;justify-content:end}
+.manaPlot button:not(:disabled):hover,.manaPlot button[aria-pressed=true]{background:#ffffff08}
+.manaPlot button:disabled{opacity:.52}
+.manaPlot button[aria-pressed=true] .stick>span{background:var(--mint)}
+.stick{display:flex;justify-content:center;align-items:end;position:relative;flex:1;width:100%;background:repeating-linear-gradient(0deg,#33343b 0,#33343b 1px,transparent 1px,transparent 25%);border-bottom:1px solid #53535d}
+.stick>span{width:63%;display:block;max-width:41px;position:relative;background:linear-gradient(#ffca7d,#c08437);border-radius:5px 5px 0 0}
+.stick b{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font-size:.9rem;font-weight:600}
+.xValue{font-size:.89rem;background:#303138;min-width:27px;border-radius:18px;padding:3px;color:#e7e7eb}
+.manaPlot button[aria-pressed=true] .xValue{background:#214236;color:var(--mint)}
+.plotHelp{text-align:center;margin-top:13px}
+.bucketLabel{color:var(--mint);margin:20px 0 8px;font-weight:570}
+.labCard .cardline{padding:11px 0;gap:9px}
+.labCard .cardline svg{color:var(--muted)}
+.handBox>p{margin:12px 0 3px}
+.handBox>.spread>button{padding:9px 13px;color:var(--gold);font-size:.91rem}
+.oddsControls{display:grid;grid-template-columns:1.58fr 1fr 1fr;gap:10px;margin:20px 0 0}
+.oddsControls label{min-width:0;font-size:.875rem;color:#ced0d9}
+.oddsControls select{min-width:0;font-size:.92rem;color:#f8f7f3;padding-left:10px;padding-right:27px;background-position:right 7px center}
+.landResult{display:flex;gap:18px;align-items:center;margin:21px 0 16px}
+.landResult strong{font:500 2.5rem/1.05 Georgia,serif;color:var(--mint);white-space:nowrap}
+.landResult span{font-weight:550;font-size:.97rem}
+.landResult small{margin-top:2px}
+#landBars{display:grid;gap:4px}
+.oddsRow{display:grid;grid-template-columns:22px minmax(0,1fr) 61px;gap:8px;align-items:center;color:#abaeba;font-size:.875rem}
+.oddsRow>div{background:#27282e;height:10px;border-radius:3px}
+.oddsRow i{display:block;background:#747887;height:100%;border-radius:3px}
+.oddsRow.insideRange i{background:var(--mint)}
+.oddsRow.insideRange{color:#f4f4f5;font-weight:580}
+.oddsRow>span:last-child{text-align:right}
+.experiment,.landDrops,.oddsMethod{border-top:1px solid #37383e;margin-top:20px;padding-top:17px}
+.adjuster{display:flex;align-items:center;gap:12px;margin:12px 0}
+.adjuster input[type=range]{accent-color:var(--gold);cursor:pointer;padding:0;border:0;flex:1;min-width:0}
+.adjuster button{font-size:1.18rem;padding:0;min-height:39px;width:39px;flex:none}
+.adjuster output{color:var(--gold);font-size:1rem;min-width:65px;text-align:right;font-weight:600}
+.landDrops table{border-collapse:collapse;width:100%;margin-top:12px}
+.landDrops th,.landDrops td{padding:8px 5px;text-align:right;font-weight:480;font-size:.93rem}
+.landDrops th{font-size:.85rem;color:#b5b7bf}
+.landDrops tr+tr td,.landDrops th{border-bottom:1px solid var(--line)}
+.landDrops tr:last-child td{border-bottom:0}
+.landDrops th:first-child,.landDrops td:first-child{text-align:left;padding-left:0}
+.landDrops td:nth-child(2){color:var(--mint)}
+.oddsMethod{padding-top:9px}
+.oddsMethod summary{justify-content:space-between}
+.oddsMethod p{margin-top:8px}
+@media(max-width:970px){
+.labCard{padding:16px}.labGrid,.labCol{gap:12px}
+.oddsControls{grid-template-columns:1fr 1fr;gap:8px}.oddsControls label:first-child{grid-column:1/-1}
+}
+@media(max-width:790px){
+.labGrid{grid-template-columns:minmax(0,1fr);gap:15px}.labCol{display:contents}.handBox{order:3}
+.studyHead{gap:12px;margin:18px 0 12px}.studyHead img{width:63px;height:65px}
+.studyHead h1{font-size:1.88rem}.studyHead .meta{font-size:.84rem;gap:6px}
+.mathOptions>summary{font-size:.86rem}
+.labGrid{margin-top:11px}.labCard h2{font-size:1.5rem}.avg b{font-size:1.24rem}
+.manaPlot{height:175px;margin-top:18px}
+.landResult strong{font-size:2.08rem}.landResult{gap:13px}
+.oddsControls{grid-template-columns:1.65fr 1fr 1fr}
+.oddsControls label:first-child{grid-column:auto}
+.oddsControls label{font-size:.81rem}
+.oddsControls select{font-size:.86rem;padding-left:7px;padding-right:22px;background-position:right 4px center}
+}
+@media(max-width:520px){
+.analysisButton,.manageButton{font-size:.86rem;padding:9px;gap:6px}
+.manageButton svg{display:none}
+}
+@media(max-width:389px){
+.oddsControls{grid-template-columns:1fr 1fr}.oddsControls label:first-child{grid-column:1/-1}
+.analysisButton svg{display:none}
+.studyHead img{display:none}
+.analysisButton,.manageButton{padding:8px}
+}

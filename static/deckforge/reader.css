@@ -1,0 +1,83 @@
+dialog.reader{width:min(850px,94%)}
+.reader .inside{gap:14px}
+.reader .modalhead{border-bottom:1px solid var(--line);margin-bottom:15px}
+.reader .modalhead h2{font-size:1.85rem}
+.cardMenu,.readerButtons,.refline,.headCost,.prices,.numbers,.sourceLine,.printinfo,.faces,.notes summary,.loadingcard{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cardMenu,.printinfo,.sourceLine,.notes summary{justify-content:space-between}
+.readerButtons{gap:7px}
+.readerButtons button{font-size:.9rem;padding:9px 15px;min-height:40px}
+.readerStatus{overflow-wrap:anywhere}
+.readerStatus strong{font-weight:600}
+.refline{color:var(--gold);font-size:.875rem;margin-bottom:10px;font-weight:550}
+.cardFacts,.refHost{min-width:0}
+.readGrid{display:grid;grid-template-columns:minmax(0,39%) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:24px;row-gap:14px;align-items:start}
+.readGrid.noArt,.readGrid.magnified{grid-template-columns:1fr}
+.paper{grid-row:1/3;display:block;position:relative;width:100%;cursor:zoom-in;align-self:start;max-width:510px;margin:auto auto 0;margin-top:0;border-radius:5%/3.5%;overflow:hidden;background:#101115;box-shadow:0 6px 16px #0006;scroll-margin-top:90px}
+.paper:hover{filter:none}
+.magnified .paper{grid-row:auto;cursor:zoom-out}
+.printing{display:block;width:100%;height:auto;aspect-ratio:488/680;object-fit:contain}
+.lens{position:absolute;bottom:8px;right:8px;display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#11131add;color:white;box-shadow:0 0 0 1px #ffffff40}
+.basics h3{font-size:1.13rem;margin:10px 0 14px;line-height:1.4;font-weight:600}
+.costmark{height:1.35em;min-width:1.35em;font-size:.9em;font-weight:700;color:#181820;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;border-radius:1em;margin:0 1px 2px;padding:0 .15em;line-height:1.15;box-shadow:0 1px 1px #0009}
+.headCost .costmark{font-size:1.06rem}
+.numbers,.prices{column-gap:20px;row-gap:9px}
+.numbers>div,.prices>div{display:grid;gap:3px}
+.numbers small,.prices small{line-height:1.2;font-size:.82rem}
+.rulesText{border-top:1px solid var(--line);padding-top:14px;overflow-wrap:anywhere}
+.rulesText h4{color:var(--gold);font-weight:600;margin:0 0 7px;font-size:.95rem}
+.cardFacts p{color:#e7e6e2;font-size:1rem;line-height:1.52;margin:0;white-space:pre-line}
+.cardFacts p+p{margin-top:11px}
+.cardFacts .flavor{font-family:Georgia,serif;font-size:1.04rem;font-style:italic;color:#c2bec7}
+.printinfo{border-radius:12px;padding:14px 16px;background:#23242b;margin-top:20px;gap:12px}
+.printname{font-weight:560;overflow-wrap:anywhere}
+.prices{font-size:.94rem;font-weight:550;font-variant-numeric:tabular-nums}
+.notes{margin-top:8px}
+.notes summary{cursor:pointer;list-style:none;font-size:.97rem;font-weight:550;padding:13px 0}
+.notes summary::-webkit-details-marker{display:none}
+.notes[open] svg{transform:rotate(90deg)}
+.notes article{border-top:1px solid var(--line);padding:10px 0}
+.notes article small{color:var(--gold);margin-bottom:5px}
+.notes article p{font-size:.95rem}
+.sourceLine{border-top:1px solid var(--line);padding-top:13px;gap:6px}
+.sourceLine a{font-size:.875rem;font-weight:540}
+.sourceLine small{font-size:.81rem}
+.faces{background:#101115;border-radius:10px;padding:4px;gap:3px;margin-bottom:15px;flex-wrap:nowrap}
+.faces button{flex:1;min-width:0;overflow-wrap:anywhere;padding:9px 6px;border-radius:7px;font-size:.875rem;color:#c3c4cc}
+.faces button[aria-pressed=true]{background:#423425;color:var(--gold)}
+.loadingcard{padding:32px 18px;border-radius:12px;background:#212229;justify-content:center;text-align:center;color:#d5d6dc}
+.findbar{margin:0}
+.inlineFacts{margin-top:12px}
+.inlineFacts summary{cursor:pointer;font-size:.94rem;color:var(--gold);margin-bottom:12px}
+.readerButtons .ghost{border-color:#494a54}
+#dialog:not(.reader) .readGrid:not(.magnified):not(.noArt){grid-template-columns:34% 1fr;column-gap:14px}
+#dialog:not(.reader) .rulesText{grid-column:1/-1}
+#dialog:not(.reader) .paper{grid-row:auto}
+#dialog:not(.reader) .numbers{column-gap:11px}
+#dialog:not(.reader) .basics h3{font-size:.99rem}
+@media(max-width:650px){
+ dialog.reader{width:96%;max-height:94dvh}
+ .reader .modalhead h2{font-size:1.36rem;line-height:1.16}
+ .reader .modalhead{margin-bottom:10px}
+ .reader .inside{gap:11px}
+ .readGrid:not(.magnified):not(.noArt){grid-template-columns:36% minmax(0,1fr);column-gap:13px;row-gap:14px}
+ .rulesText{grid-column:1/-1;padding-top:12px}
+ .paper{grid-row:auto}
+ .lens{height:23px;width:23px;bottom:4px;right:4px}
+ .basics h3{font-size:1rem;margin:7px 0 10px}
+ .headCost{gap:4px 9px}
+ .headCost .costmark{font-size:.92rem}
+ .numbers{column-gap:12px;row-gap:5px;font-size:.92rem}
+ .numbers small{font-size:.77rem}
+ .numbers>div{gap:1px}
+ .readerButtons button{font-size:.84rem;padding:8px 11px}
+ .readerStatus{font-size:.93rem}
+ .cardMenu{gap:8px}
+ .refline{font-size:.84rem}
+ .prices{gap:20px}
+ .printinfo{padding:13px}
+ .faces button{font-size:.84rem}
+ .barTools{gap:4px}
+ .barTools #lookupButton{width:30px}
+}
+@media(max-width:380px){.brand{font-size:1.19rem}.brand img{width:26px;margin-right:3px}.barTools{gap:2px}#mode{padding:5px 6px;font-size:.76rem}}
+@media(min-width:741px) and (max-width:900px){.barTools{gap:3px}#mode svg{display:none}nav{gap:14px}.barTools .icon{width:31px}.brand{font-size:1.4rem}}
